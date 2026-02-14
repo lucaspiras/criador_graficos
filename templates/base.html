@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>{% block title %}Laboratório Matemático{% endblock %}</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+<header>
+  <div class="header-container">
+
+    <div class="logo">
+      <img src="{{ url_for('static', filename='img/Imagem-principal_index.png') }}" alt="Piras na Física">
+      <span class="logo-text">Piras na Física</span>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="/">Início</a></li>
+        <li><a href="#">Conteúdos</a></li>
+        <li><a href="#">Exercícios</a></li>
+        <li><a href="#">ENEM</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+
+{% block content %}{% endblock %}
+
+</body>
+</html>

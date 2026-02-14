@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}Gerador de Gráficos{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="titulo-principal">Gerador de Gráficos 📊</h1>
+        <p class="text-muted">Crie gráficos matemáticos de forma simples e elegante</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card card-custom p-4">
+
+                <form method="POST">
+
+                    <div class="row g-3">
+
+                        <!-- FUNÇÃO 1 -->
+                        <div class="col-12">
+                            <label class="form-label">Função 1</label>
+                            <div class="row g-2">
+                                <div class="col-md-8">
+                                    <input type="text" class="form-control" name="funcao1" value="x**2">
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="color" class="form-control form-control-color" name="cor1" value="#1e88e5">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FUNÇÃO 2 -->
+                        <div class="col-12">
+                            <label class="form-label">Função 2</label>
+                            <div class="row g-2">
+                                <div class="col-md-8">
+                                    <input type="text" class="form-control" name="funcao2">
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="color" class="form-control form-control-color" name="cor2" value="#e53935">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FUNÇÃO 3 -->
+                        <div class="col-12">
+                            <label class="form-label">Função 3</label>
+                            <div class="row g-2">
+                                <div class="col-md-8">
+                                    <input type="text" class="form-control" name="funcao3">
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="color" class="form-control form-control-color" name="cor3" value="#43a047">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- INTERVALO -->
+                        <div class="col-md-6">
+                            <label class="form-label">x mínimo</label>
+                            <input type="number" class="form-control" name="xmin" value="-10">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">x máximo</label>
+                            <input type="number" class="form-control" name="xmax" value="10">
+                        </div>
+
+                        <!-- TÍTULOS -->
+                        <div class="col-12">
+                            <label class="form-label">Título do gráfico</label>
+                            <input type="text" class="form-control" name="titulo" value="Gráfico das Funções">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Título do eixo X</label>
+                            <input type="text" class="form-control" name="eixo_x" value="x">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Título do eixo Y</label>
+                            <input type="text" class="form-control" name="eixo_y" value="y">
+                        </div>
+
+                        <!-- OPÇÕES -->
+                        <div class="col-md-6">
+                            <label class="form-label">Proporção</label>
+                            <select class="form-select" name="proporcao">
+                                <option value="1:1">1:1</option>
+                                <option value="4:3">4:3</option>
+                                <option value="16:9" selected>16:9</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 d-flex align-items-end">
+                            <div class="form-check me-4">
+                                <input class="form-check-input" type="checkbox" name="grade" checked>
+                                <label class="form-check-label">Mostrar grade</label>
+                            </div>
+
+                            <div class="form-check me-4">
+                                <input class="form-check-input" type="checkbox" name="mostrar_legenda" checked>
+                                <label class="form-check-label">Mostrar legenda</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="transparente">
+                                <label class="form-check-label">Fundo transparente</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 text-center mt-3">
+                            <button class="btn btn-primary btn-lg px-5">
+                                Gerar gráfico
+                            </button>
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+    {% if erro %}
+    <div class="alert alert-danger mt-4 text-center">
+        {{ erro }}
+    </div>
+    {% endif %}
+
+    {% if imagem %}
+    <div class="row justify-content-center mt-5">
+        <div class="col-lg-8 text-center grafico-container">
+
+            <div class="card card-custom p-4">
+                <img id="graficoImagem" src="data:image/png;base64,{{ imagem }}">
+
+                <div class="mt-4">
+                    <a id="downloadLink" download="grafico.png" class="btn btn-success">
+                        Baixar PNG
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const img = document.getElementById("graficoImagem");
+        const link = document.getElementById("downloadLink");
+        link.href = img.src;
+    </script>
+    {% endif %}
+
+</div>
+
+{% endblock %}
