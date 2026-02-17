@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="col-lg-4 mx-auto">
+
+        <div class="card card-custom p-4">
+            <h4 class="mb-3">Login Administrativo</h4>
+
+            {% if erro %}
+                <div class="alert alert-danger">{{ erro }}</div>
+            {% endif %}
+
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Usuário</label>
+                    <input type="text" name="usuario" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Senha</label>
+                    <input type="password" name="senha" class="form-control" required>
+                </div>
+
+                <button class="btn btn-primary w-100">Entrar</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

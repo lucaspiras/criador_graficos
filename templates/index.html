@@ -82,6 +82,12 @@
                         </div>
 
                         <div class="col-md-6">
+                             <label class="form-label">Variável na legenda</label>
+                            <input type="text" class="form-control" name="var_legenda" value="x" maxlength="5">
+                        </div>
+
+
+                        <div class="col-md-6">
                             <label class="form-label">Título do eixo Y</label>
                             <input type="text" class="form-control" name="eixo_y" value="y">
                         </div>
@@ -128,9 +134,190 @@
         </div>
     </div>
 
+    
+<div class="row justify-content-center mt-4">
+    <div class="col-lg-8 text-center">
+
+        <button class="btn btn-outline-primary" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#tutorialCollapse"
+                aria-expanded="false">
+            📘 Ver tutorial de uso
+        </button>
+
+        <div class="collapse mt-4" id="tutorialCollapse">
+            <div class="card card-custom p-4 text-start">
+
+                <h4 class="mb-3">O que faz este programa?</h4>
+                <p>
+                    Este gerador permite criar gráficos de funções matemáticas
+                    de forma simples e personalizada. Você pode:
+                </p>
+                <ul>
+                    <li>Plotar até 3 funções simultaneamente;</li>
+                    <li>Escolher a cor de cada curva;</li>
+                    <li>Definir o intervalo da variável independente;</li>
+                    <li>Alterar títulos e nomes dos eixos;</li>
+                    <li>Exibir ou ocultar a legenda;</li>
+                    <li>Gerar gráfico com fundo transparente;</li>
+                    <li>Baixar a imagem em formato PNG.</li>
+                </ul>
+
+                <hr>
+
+                <h4>Como escrever as funções</h4>
+
+                <p>
+                    As funções devem ser escritas utilizando a sintaxe do Python/SymPy.
+                </p>
+
+                <h5>🔢 Operações básicas</h5>
+                <ul>
+                    <li>Soma: <code>x + 2</code></li>
+                    <li>Subtração: <code>x - 3</code></li>
+                    <li>Multiplicação: <code>2*x</code></li>
+                    <li>Divisão: <code>x/3</code></li>
+                    <li>Potência: <code>x**2</code></li>
+                </ul>
+
+                <p><b>⚠ Atenção:</b> use <code>**</code> para potência (não use <code>^</code>).</p>
+
+                <h5>📐 Funções especiais</h5>
+                <ul>
+                    <li>Seno: <code>sin(x)</code></li>
+                    <li>Cosseno: <code>cos(x)</code></li>
+                    <li>Tangente: <code>tan(x)</code></li>
+                    <li>Exponencial: <code>exp(x)</code></li>
+                    <li>Raiz quadrada: <code>sqrt(x)</code></li>
+                    <li>Logaritmo natural: <code>log(x)</code></li>
+                </ul>
+
+                <p><b>Importante:</b> as funções trigonométricas utilizam radianos.</p>
+
+                <hr>
+
+                <h4>Uso de π e números decimais</h4>
+
+                <h5>π (pi)</h5>
+                <p>
+                O número π deve ser escrito como <code>pi</code>.
+                </p>
+
+                <ul>
+                <li>π → <code>pi</code></li>
+                <li>2π → <code>2*pi</code></li>
+                <li>sen(πx) → <code>sin(pi*x)</code></li>
+                </ul>
+
+                <p>
+                ⚠ O símbolo <code>π</code> não deve ser digitado diretamente.
+                </p>
+
+                <h5>Números decimais</h5>
+                    <p>
+                    Utilize sempre <b>ponto</b> como separador decimal.
+                    </p>
+
+                    <ul>
+                        <li>3,5 ❌ → use <code>3.5</code></li>
+                        <li>0,25 ❌ → use <code>0.25</code></li>
+                    </ul>
+
+                    <p>
+                    O uso de vírgula gera erro no sistema.
+                    </p>
+
+                <hr>
+
+                <h4>Sobre a variável independente</h4>
+
+                <p>
+                    Para escrever a função, a variável independente deve ser sempre <b>x</b>.
+                </p>
+
+                <p>
+                    Entretanto, você pode alterar o nome exibido na legenda e no eixo.
+                    Por exemplo:
+                </p>
+
+                <ul>
+                    <li>Escreva a função: <code>x**2</code></li>
+                    <li>Na legenda, escolha a variável <code>t</code></li>
+                </ul>
+
+                <p>
+                    O gráfico continuará sendo calculado corretamente, mas a legenda poderá exibir:
+                    <b>t²</b> em vez de <b>x²</b>.
+                </p>
+
+                <h5>⚠ Restrição importante</h5>
+                <p>
+                    As funções devem possuir apenas <b>uma variável</b>.
+                    Exemplos válidos:
+                </p>
+                <ul>
+                    <li><code>x**2</code></li>
+                    <li><code>sin(x)</code></li>
+                </ul>
+
+                <p>
+                    Exemplos inválidos:
+                </p>
+                <ul>
+                    <li><code>x*y</code> ❌ (duas variáveis)</li>
+                </ul>
+
+                <hr>
+
+                <h4>Uso de símbolos na legenda</h4>
+
+                <p>
+                    É possível utilizar letras como:
+                </p>
+                <ul>
+                    <li><code>t</code></li>
+                    <li><code>s</code></li>
+                    <li><code>u</code></li>
+                    <li><code>theta</code> (exibido como θ)</li>
+                </ul>
+
+                <p>
+                    Exemplo:
+                </p>
+                <ul>
+                    <li>Função escrita: <code>x**2</code></li>
+                    <li>Variável da legenda: <code>theta</code></li>
+                </ul>
+
+                <p>
+                    A legenda exibirá: <b>θ²</b>.
+                </p>
+
+                <hr>
+
+                <h4>Outras funcionalidades</h4>
+
+                <ul>
+                    <li><b>Cor da linha:</b> cada função pode ter sua própria cor.</li>
+                    <li><b>Intervalo:</b> você pode definir os valores mínimo e máximo de x a serem plotados.</li>
+                    <li><b>Título:</b> personalize o título do gráfico.</li>
+                    <li><b>Grade:</b> ative ou desative a grade de fundo.</li>
+                    <li><b>Fundo transparente:</b> útil para inserir o gráfico em slides ou documentos.</li>
+                </ul>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
     {% if erro %}
-    <div class="alert alert-danger mt-4 text-center">
-        {{ erro }}
+    <div class="row justify-content-center mt-4">
+        <div class="col-lg-8">
+            <div class="alert alert-danger text-center">
+                {{ erro }}
+            </div>
+        </div>
     </div>
     {% endif %}
 
@@ -150,13 +337,100 @@
 
         </div>
     </div>
+    {% endif %}
+
+    <!-- SEÇÃO DE AVALIAÇÕES -->
+    <div class="row justify-content-center mt-5">
+        <div class="col-lg-8">
+
+            <div class="card card-custom p-4">
+
+                <h4 class="mb-3">Avalie este programa</h4>
+                
+            {% if total > 0 %}
+                <div class="mb-3">
+                    <strong>Média:</strong> {{ "%.1f"|format(media) }} ⭐
+                    ({{ total }} avaliações)
+                    <br>
+                    <strong>Curtidas:</strong> {{ total_curtidas }} 👍
+                </div>
+            {% else %}
+                <p>Seja o primeiro a avaliar!</p>
+            {% endif %}
+
+                <form method="POST" action="/avaliar">
+
+                    <div class="mb-3">
+                        <label class="form-label">Nota (1 a 5)</label>
+                        <select class="form-select" name="estrelas" required>
+                            <option value="5">5</option>
+                            <option value="4">4</option>
+                            <option value="3">3</option>
+                            <option value="2">2</option>
+                            <option value="1">1</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Comentário</label>
+                        <textarea class="form-control" name="comentario"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                    <button type="button" id="likeButton" 
+                    class="btn btn-outline-success">
+                    👍 Gostei
+                    </button>
+
+                    <input type="hidden" name="curtida" id="curtidaInput">
+                    </div>
+
+
+
+
+                    <button class="btn btn-primary">Enviar avaliação</button>
+
+                </form>
+
+                {% if avaliacoes %}
+                <hr class="my-4">
+
+                <h5>Comentários</h5>
+
+                {% for a in avaliacoes %}
+                    {% if a.comentario %}
+                        <div class="card mb-3 p-3">
+                        <div class="d-flex justify-content-between">
+                        <div>
+                        <strong>{{ a.estrelas }} ⭐</strong>
+                        {% if a.curtida %}
+                                👍
+                        {% endif %}
+                    
+                    </div>
+                    <small class="text-muted">
+                        {{ a.data.strftime("%d/%m/%Y %H:%M") }}
+                    </small>
+                </div>
+                <p class="mt-2 mb-0">{{ a.comentario }}</p>
+                </div>
+                {% endif %}
+                {% endfor %}
+                {% endif %}
+
+
+            </div>
+
+        </div>
+    </div>
 
     <script>
         const img = document.getElementById("graficoImagem");
         const link = document.getElementById("downloadLink");
-        link.href = img.src;
+        if (img && link) {
+            link.href = img.src;
+        }
     </script>
-    {% endif %}
 
 </div>
 

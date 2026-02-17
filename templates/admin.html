@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card card-custom p-4 mb-4">
+    <h4>Estatísticas Gerais</h4>
+
+    <p><strong>Total de avaliações:</strong> {{ total }}</p>
+    <p><strong>Média das notas:</strong> {{ "%.2f"|format(media) }} ⭐</p>
+    <p><strong>Total de curtidas:</strong> {{ total_curtidas }} 👍</p>
+    <p><strong>Total de comentários:</strong> {{ total_comentarios }}</p>
+</div>
+
+
+
+<div class="row mt-4">
+
+    <div class="col-md-6">
+        <div class="card card-custom p-4">
+            <h5>Distribuição das Notas</h5>
+            <canvas id="graficoNotas"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card card-custom p-4">
+            <h5>Gráficos Gerados por Dia</h5>
+            <canvas id="graficoUso"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<div class="container py-5">
+    <h2>Área Administrativa</h2>
+
+    {% for a in avaliacoes %}
+        <div class="card mb-3 p-3">
+            <p><strong>{{ a.estrelas }} ⭐</strong>
+            {% if a.curtida %} 👍 {% endif %}</p>
+
+            <p>{{ a.comentario }}</p>
+
+            <small>{{ a.data.strftime("%d/%m/%Y %H:%M") }}</small>
+
+            <div class="mt-2">
+                {% if not a.aprovado %}
+                    <a href="/aprovar/{{ a.id }}" class="btn btn-success btn-sm">Aprovar</a>
+                {% endif %}
+                <a href="/excluir/{{ a.id }}" class="btn btn-danger btn-sm">Excluir</a>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<div class="card card-custom p-4 mt-4">
+    <h4>Histórico de Gráficos Gerados</h4>
+
+    {% if historico %}
+        {% for h in historico %}
+            <div class="border-bottom mb-2 pb-2">
+                <small>{{ h.data.strftime("%d/%m/%Y %H:%M") }}</small>
+                <div>
+                    {% if h.funcao1 %} {{ h.funcao1 }} {% endif %}
+                    {% if h.funcao2 %} | {{ h.funcao2 }} {% endif %}
+                    {% if h.funcao3 %} | {{ h.funcao3 }} {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Nenhum gráfico gerado ainda.</p>
+    {% endif %}
+</div>
+
+<script>
+    window.notasLabels = ["1⭐","2⭐","3⭐","4⭐","5⭐"];
+
+    window.notasData = [
+        {{ notas_contagem[1] | default(0) }},
+        {{ notas_contagem[2] | default(0) }},
+        {{ notas_contagem[3] | default(0) }},
+        {{ notas_contagem[4] | default(0) }},
+        {{ notas_contagem[5] | default(0) }}
+    ];
+
+    window.diasLabels = {{ dias | tojson | safe }};
+    window.quantidadesData = {{ quantidades | tojson | safe }};
+</script>
+
+
+{% endblock %}
