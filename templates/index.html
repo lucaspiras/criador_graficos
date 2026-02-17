@@ -358,7 +358,7 @@
                 <p>Seja o primeiro a avaliar!</p>
             {% endif %}
 
-                <form method="POST" action="/avaliar">
+                <form method="POST" action="{{ url_for('main.avaliar') }}">
 
                     <div class="mb-3">
                         <label class="form-label">Nota (1 a 5)</label>
