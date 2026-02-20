@@ -187,7 +187,8 @@ def index():
         erro=erro,
         media=media,
         total=total,
-        total_curtidas=total_curtidas
+        total_curtidas=total_curtidas,
+        avaliacoes=avaliacoes
     )
 
 

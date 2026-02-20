@@ -42,12 +42,19 @@
 
             <small>{{ a.data.strftime("%d/%m/%Y %H:%M") }}</small>
 
-            <div class="mt-2">
-                {% if not a.aprovado %}
-                    <a href="/aprovar/{{ a.id }}" class="btn btn-success btn-sm">Aprovar</a>
-                {% endif %}
-                <a href="/excluir/{{ a.id }}" class="btn btn-danger btn-sm">Excluir</a>
-            </div>
+            <div class="mt-2 d-flex gap-2">
+
+    {% if not a.aprovado %}
+    <form method="POST" action="{{ url_for('admin.aprovar', id=a.id) }}">
+        <button class="btn btn-success btn-sm">Aprovar</button>
+    </form>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('admin.excluir', id=a.id) }}">
+        <button class="btn btn-danger btn-sm">Excluir</button>
+    </form>
+
+</div>
         </div>
     {% endfor %}
 </div>

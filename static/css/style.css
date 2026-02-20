@@ -125,3 +125,7 @@ nav a:hover::after {
     flex-wrap: wrap;
   }
 }
+
+html {
+    scroll-behavior: smooth;
+}

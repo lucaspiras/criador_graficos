@@ -4,6 +4,7 @@
 
 {% block content %}
 
+<section id="programa">
 <div class="container py-5">
 
     <div class="text-center mb-5">
@@ -62,12 +63,12 @@
                         <!-- INTERVALO -->
                         <div class="col-md-6">
                             <label class="form-label">x mínimo</label>
-                            <input type="number" class="form-control" name="xmin" value="-10">
+                            <input type="number" class="form-control" name="xmin" value="-10" step="any">
                         </div>
 
                         <div class="col-md-6">
                             <label class="form-label">x máximo</label>
-                            <input type="number" class="form-control" name="xmax" value="10">
+                            <input type="number" class="form-control" name="xmax" value="10" step="any">
                         </div>
 
                         <!-- TÍTULOS -->
@@ -133,8 +134,9 @@
 
         </div>
     </div>
+</section>
 
-    
+<section id="tutorial">
 <div class="row justify-content-center mt-4">
     <div class="col-lg-8 text-center">
 
@@ -310,7 +312,7 @@
 
     </div>
 </div>
-
+</section>
     {% if erro %}
     <div class="row justify-content-center mt-4">
         <div class="col-lg-8">
@@ -340,6 +342,7 @@
     {% endif %}
 
     <!-- SEÇÃO DE AVALIAÇÕES -->
+    <section id="avaliacoes">
     <div class="row justify-content-center mt-5">
         <div class="col-lg-8">
 
@@ -423,7 +426,9 @@
 
         </div>
     </div>
+    </section>
 
+    
     <script>
         const img = document.getElementById("graficoImagem");
         const link = document.getElementById("downloadLink");

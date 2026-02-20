@@ -1,6 +1,7 @@
 from collections import defaultdict
 from flask import Blueprint, render_template
 from models import Avaliacao, Historico
+from models import db
 
 admin = Blueprint("admin", __name__)
 
@@ -86,3 +87,37 @@ def logout():
     session.pop("admin_logado", None)
     return redirect(url_for("admin.login"))
 
+
+
+# =========================
+# APROVAR COMENTÁRIO
+# =========================
+
+@admin.route("/aprovar/<int:id>", methods=["POST"])
+def aprovar(id):
+
+    if not session.get("admin_logado"):
+        return redirect(url_for("admin.login"))
+
+    avaliacao = Avaliacao.query.get_or_404(id)
+    avaliacao.aprovado = True
+    db.session.commit()
+
+    return redirect(url_for("admin.painel_admin"))
+
+
+# =========================
+# EXCLUIR COMENTÁRIO
+# =========================
+
+@admin.route("/excluir/<int:id>", methods=["POST"])
+def excluir(id):
+
+    if not session.get("admin_logado"):
+        return redirect(url_for("admin.login"))
+
+    avaliacao = Avaliacao.query.get_or_404(id)
+    db.session.delete(avaliacao)
+    db.session.commit()
+
+    return redirect(url_for("admin.painel_admin"))
